@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#320A2C" />
+  <link rel="icon" href="data:," />
+  <title>Diana DIY Beauty Salon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="boot-splash">
+    <div class="boot-title">DIANA</div>
+    <div class="boot-subtitle">DIY BEAUTY SALON</div>
+    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    <div id="boot-status">Loading salon…</div>
+  </div>
+  <div id="boot-error" hidden></div>
+  <div id="game-container"></div>
+
+  <script>
+    window.addEventListener('error', function (ev) {
+      var box = document.getElementById('boot-error');
+      var st = document.getElementById('boot-status');
+      if (st) st.textContent = 'Error: ' + (ev && ev.message ? ev.message : 'Script error');
+      if (box && !window.__dianaReady) {
+        box.hidden = false;
+        box.textContent = 'Load Error: ' + (ev && ev.message ? ev.message : 'Unknown error');
+      }
+    });
+  </script>
+  <script src="lib/phaser.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui-helpers.js"></script>
+  <script src="js/character-renderer.js"></script>
+  <script src="js/scenes/SplashScene.js"></script>
+  <script src="js/scenes/MainMenuScene.js"></script>
+  <script src="js/scenes/ActivityHubScene.js"></script>
+  <script src="js/scenes/HomeSpaTutorialScene.js"></script>
+  <script src="js/scenes/HomeSpaBackScene.js"></script>
+  <script src="js/scenes/FacialTreatmentScene.js"></script>
+  <script src="js/scenes/HairSalonScene.js"></script>
+  <script src="js/scenes/HairMakeoverScene.js"></script>
+  <script src="js/scenes/HairstyleGridScene.js"></script>
+  <script src="js/scenes/MakeupScene.js"></script>
+  <script src="js/scenes/DressUpScene.js"></script>
+  <script src="js/scenes/FinalResultScene.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

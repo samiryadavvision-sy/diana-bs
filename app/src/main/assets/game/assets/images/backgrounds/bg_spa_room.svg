@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="spaBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE6F4"/>
+      <stop offset="45%" stop-color="#F7D5FA"/>
+      <stop offset="100%" stop-color="#E0E4FF"/>
+    </linearGradient>
+    <linearGradient id="bedGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6BAFF"/>
+      <stop offset="100%" stop-color="#B98EFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#spaBg)"/>
+  <circle cx="120" cy="190" r="95" fill="#FFFFFF" opacity="0.35"/>
+  <circle cx="610" cy="230" r="120" fill="#FFD4EC" opacity="0.45"/>
+  <rect x="46" y="215" width="628" height="920" rx="72" fill="url(#bedGrad)" stroke="#FFFFFF" stroke-width="8"/>
+  <rect x="82" y="252" width="556" height="846" rx="54" fill="#F8ECFF" opacity="0.65"/>
+  <rect x="145" y="185" width="430" height="130" rx="55" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="0" y="1030" width="720" height="250" fill="#FDF2FF"/>
+  <line x1="0" y1="1030" x2="720" y2="1030" stroke="#F0B8E8" stroke-width="5"/>
+</svg>

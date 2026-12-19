@@ -1,0 +1,6 @@
+{
+  "name": "Diana Salon",
+  "description": "Diana DIY Beauty Salon — interactive 2D spa, hair makeover, facial treatment, makeup, and dress-up game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
