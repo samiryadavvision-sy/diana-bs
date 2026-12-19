@@ -91,7 +91,11 @@ class DressUpScene extends Phaser.Scene {
       window.GameState.completed.dressUp = true;
       window.GameState.saveLookToGallery();
       window.SalonAudio.playComplete();
-      this.scene.start('FinalResultScene');
+      if (window.SalonAds) {
+        window.SalonAds.showInterstitial(() => this.scene.start('FinalResultScene'));
+      } else {
+        this.scene.start('FinalResultScene');
+      }
     });
 
     this.renderOptions();

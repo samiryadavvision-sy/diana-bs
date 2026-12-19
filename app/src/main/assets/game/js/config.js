@@ -160,6 +160,7 @@ window.SALON_DATA = {
 window.GameState = {
   soundEnabled: true,
   musicEnabled: true,
+  coins: 100,
   characterId: 'diana',
   hairStyleId: 'princess_waves',
   hairColorHex: '#8B4FD9',
@@ -235,11 +236,21 @@ window.GameState = {
     this.save();
   },
 
+  addCoins(amount) {
+    const n = Number(amount) || 0;
+    if (n > 0) {
+      this.coins = Math.max(0, (Number(this.coins) || 0) + Math.round(n));
+      this.save();
+    }
+    return this.coins;
+  },
+
   save() {
     try {
       const payload = {
         soundEnabled: this.soundEnabled,
         musicEnabled: this.musicEnabled,
+        coins: this.coins,
         characterId: this.characterId,
         hairStyleId: this.hairStyleId,
         hairColorHex: this.hairColorHex,
@@ -261,6 +272,7 @@ window.GameState = {
       const p = JSON.parse(raw);
       if (typeof p.soundEnabled === 'boolean') this.soundEnabled = p.soundEnabled;
       if (typeof p.musicEnabled === 'boolean') this.musicEnabled = p.musicEnabled;
+      if (typeof p.coins === 'number' && !isNaN(p.coins)) this.coins = Math.max(0, Math.round(p.coins));
       if (p.characterId) this.characterId = p.characterId;
       if (p.hairStyleId) this.hairStyleId = p.hairStyleId;
       if (p.hairColorHex) this.hairColorHex = p.hairColorHex;

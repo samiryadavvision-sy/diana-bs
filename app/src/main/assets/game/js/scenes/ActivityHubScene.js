@@ -12,13 +12,39 @@ class ActivityHubScene extends Phaser.Scene {
       title: 'CHOOSE ACTIVITY'
     });
 
-    // Character Selection Strip
-    this.add.text(360, 148, 'Select Your Model', {
+    // Character Selection Strip + Rewarded Bonus Coins Pill
+    this.add.text(182, 138, 'Select Your Model', {
       fontFamily: 'Trebuchet MS, sans-serif',
-      fontSize: '24px',
+      fontSize: '23px',
       fontStyle: 'bold',
       color: '#FFE6F4'
     }).setOrigin(0.5);
+
+    const coinLabel = () => `${window.GameState.coins || 0} Coins • +50 FREE`;
+    const coinBtn = window.SalonUI.createGlossyButton(this, 526, 138, 304, 48, coinLabel(), {
+      fontSize: '18px',
+      fillTop: 0xffd166,
+      fillBottom: 0xd98a12,
+      textColor: '#3D1300',
+      borderColor: 0xfff3b0,
+      noStroke: true
+    }, () => {
+      if (!window.SalonAds) {
+        window.SalonUI.showToast(this, 'Bonus ad not ready yet. Try again shortly!', 290);
+        return;
+      }
+      window.SalonAds.showRewarded(
+        (earned) => {
+          coinBtn.labelObj.setText(coinLabel());
+          window.SalonAudio.playComplete();
+          window.SalonUI.spawnSparkles(this, 526, 138, 12);
+          window.SalonUI.showToast(this, `+${earned} Bonus Coins Earned!`, 290);
+        },
+        () => {
+          window.SalonUI.showToast(this, 'Bonus ad not ready right now. Try again shortly!', 290);
+        }
+      );
+    });
 
     this.charCards = [];
     window.SALON_DATA.CHARACTERS.forEach((ch, idx) => {

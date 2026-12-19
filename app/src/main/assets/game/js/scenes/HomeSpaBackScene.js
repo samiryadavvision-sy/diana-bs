@@ -165,7 +165,11 @@ class HomeSpaBackScene extends Phaser.Scene {
     }, () => {
       window.GameState.completed.homeSpaBack = true;
       window.GameState.save();
-      this.scene.start('FacialTreatmentScene');
+      if (window.SalonAds) {
+        window.SalonAds.showInterstitial(() => this.scene.start('FacialTreatmentScene'));
+      } else {
+        this.scene.start('FacialTreatmentScene');
+      }
     }).setVisible(false).setDepth(30);
   }
 

@@ -139,7 +139,11 @@ class FacialTreatmentScene extends Phaser.Scene {
     }, () => {
       window.GameState.completed.facial = true;
       window.GameState.save();
-      this.scene.start('HairSalonScene');
+      if (window.SalonAds) {
+        window.SalonAds.showInterstitial(() => this.scene.start('HairSalonScene'));
+      } else {
+        this.scene.start('HairSalonScene');
+      }
     }).setVisible(false).setDepth(35);
   }
 

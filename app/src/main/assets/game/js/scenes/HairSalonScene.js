@@ -151,7 +151,11 @@ class HairSalonScene extends Phaser.Scene {
     }, () => {
       window.GameState.completed.hairSalon = true;
       window.GameState.save();
-      this.scene.start('HairMakeoverScene');
+      if (window.SalonAds) {
+        window.SalonAds.showInterstitial(() => this.scene.start('HairMakeoverScene'));
+      } else {
+        this.scene.start('HairMakeoverScene');
+      }
     }).setVisible(false).setDepth(35);
   }
 
